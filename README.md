@@ -234,4 +234,33 @@ they stop being anchored to anything.
 
 ---
 
+## Where I do not follow this yet
+
+Written down, these read as if I had always done them. I have not — and the day
+this document stops admitting it is the day it becomes the brochure it warns
+about two paragraphs above.
+
+Three of them are contradicted by my own older code. I know because I went
+looking, on purpose, before publishing this.
+
+- **Permissions as ranks.** Older code of mine compares numbers — *role ≤ 3*,
+  *role < currentRole*. It holds up until reality produces somebody who may do
+  A but not B while their "superior" may do B but not A, and from then on every
+  exception is another condition bolted on. Only the newest of my codebases
+  asks about capabilities. That is a direction, not a history.
+- **SQL outside the data layer.** In the oldest one, queries live inside the
+  screens that display their results. Every schema change then becomes a hunt,
+  and nothing can be tested without building half a world around it.
+- **Mutations from a page.** A form POST handled by a page, sitting among pages
+  that only render. One exception is enough to lose the property that made the
+  rule worth having — that the list of places where state can change can be
+  read to the end.
+
+None of this is on a schedule, and I am not promising to fix it. It is written
+here because a principle nobody has ever paid for is only a preference, and
+because anyone reading my code deserves to know which parts I would defend and
+which parts I simply have not got to.
+
+---
+
 *Giuseppe Costanzi — [github.com/1966bc](https://github.com/1966bc)*
