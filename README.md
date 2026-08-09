@@ -1,5 +1,8 @@
 # fundamenta
 
+*Italian: [`README.it.md`](README.it.md) — a translation of this file. This one
+is canonical; where the two disagree, this one wins.*
+
 How I build software, and why.
 
 This is not a standard and not a rulebook. It is the load-bearing structure of
