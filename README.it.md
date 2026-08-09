@@ -1,10 +1,12 @@
 # fundamenta
 
-> **Traduzione italiana di [`README.md`](README.md)**, allineata al commit
-> `34e1e47`. La versione inglese è quella canonica: se le due divergono, fa
-> fede l'inglese. Una regola scritta in due posti è una regola applicata in
-> uno — vale anche per questo documento, e l'unico modo onesto di averne due
-> è dichiarare quale delle due comanda.
+> **Traduzione italiana di [`README.md`](README.md).** Le due versioni si
+> modificano **nello stesso commit**: se una cambia senza l'altra è un difetto,
+> non una svista da recuperare poi. In caso di divergenza fa fede l'inglese.
+>
+> Una regola scritta in due posti è una regola applicata in uno — vale anche
+> per questo documento, e l'unico modo onesto di averne due è dire quale delle
+> due comanda e quando devono muoversi insieme.
 
 Come costruisco software, e perché.
 
@@ -21,8 +23,8 @@ quel database.
 
 ## Quello in cui credo
 
-Ogni principio qui sotto ha una cicatrice. Un elenco di virtù senza il ricordo
-di cosa costano è un poster motivazionale.
+Ogni principio qui sotto l'ho imparato sbagliando. Senza dire cosa è costato
+impararlo, sarebbe solo un elenco.
 
 ### Un guasto non deve travestirsi da assenza
 

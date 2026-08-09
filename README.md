@@ -1,7 +1,7 @@
 # fundamenta
 
-*Italian: [`README.it.md`](README.it.md) — a translation of this file. This one
-is canonical; where the two disagree, this one wins.*
+*Italian: [`README.it.md`](README.it.md) — a translation of this file. The two
+change in the same commit; where they disagree, this one wins.*
 
 How I build software, and why.
 
@@ -18,8 +18,8 @@ database.
 
 ## What I believe
 
-Every principle below has a scar. A list of virtues with no memory of what they
-cost is a motivational poster.
+I learned every principle below by getting it wrong. Leave out what that cost,
+and this is just a list.
 
 ### A failure must not disguise itself as an absence
 
