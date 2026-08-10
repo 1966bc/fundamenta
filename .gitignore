@@ -1,0 +1,6 @@
+# Editor swap and backup files
+.*.swp
+*~
+
+# Working notes, not part of the document
+notes
