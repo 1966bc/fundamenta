@@ -1,8 +1,5 @@
 # fundamenta — Conventions
 
-*Italian: [`README.it.md`](README.it.md) — a translation of this file. The two
-change in the same commit; where they disagree, this one wins.*
-
 How I write code for web applications, and why.
 
 This is not a standard and not a rulebook. It is the load-bearing structure of
