@@ -59,6 +59,18 @@ Every principle below I chased by instinct and mostly learned by getting it wron
   architectural choice is a constraint you did not choose: a machine nobody will
   upgrade, a format somebody else controls, a deadline. The other half is a
   position. Keep two lists; mixing them makes the document lie about the reasons.
+- **Few steps, or nobody does it** — A feature is used in inverse proportion to
+  what it asks. Every extra click, field or line to read is a reason to skip it,
+  and a skipped record is worse than no feature at all: the register now says
+  that nothing happened. Make the common case one gesture with the right default
+  already chosen; ask for more only in the uncommon case — the notes when it
+  failed, not when it went fine.
+- **Stay inside the perimeter** — An application serves one domain. A field that
+  belongs to another one — a quality-control flag inside a maintenance log — is
+  not a free extra: it is a second system that nobody owns and nobody validates,
+  and one day somebody will trust it. Every overreach breeds problems. When you
+  port or import, leave behind what belongs elsewhere instead of carrying it
+  "just in case".
 - **Böhm–Jacopini (1966)** — Sequence, selection and iteration are enough. That
   is a theorem, not an opinion. No jumping out of the structure, no cleverness
   the reader has to execute in their head to find out where it lands. When a
@@ -215,6 +227,16 @@ There is no right answer, there is the written one, decided in advance, with the
 compensation stated — a recovery code, an out-of-band procedure. A second factor
 that switches itself off when its service is down was never a control: it was a
 label.
+
+**The login brings you back.** Whoever is sent to the login was on their way to
+do something: afterwards they land exactly there, not on the home page, or they
+start again from scratch — and often they do not. Every road to the login
+carries the page it came from: a protected page, a session that expired while
+saving a form, the "Sign in" of the menu, a "sign in to…" inside a page. A user
+who is already signed in and opens the login goes straight to that page. The
+return address is accepted only if it is a page of the same application —
+otherwise the login becomes an open redirect, a link that wears your name and
+takes people somewhere else.
 
 ### Permission is checked twice
 
