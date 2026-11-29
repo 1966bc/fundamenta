@@ -156,13 +156,25 @@ page where every line is anchored to something true is worth more than six pages
 of general principles — including these, the day they stop being anchored to
 anything.
 
+## Tests
+
+- **Green before every commit.** A failing test is never commented out:
+  either the code is fixed, or the test, with the reason in the commit.
+- **One test per behaviour**, named after the expectation:
+  `test_truncated_file_raises`, not `test_read_2`.
+- **Negative cases count more than positive ones.** Software that fails by
+  saying "I don't know" does far less harm than software that fails by
+  producing a number.
+- **Test data is built by the suite**, with ground truth exact by
+  construction.
+- The tools belong to the stack: see `web.md` and `python.md`.
+
 ## Git
 
 - Conventional Commits: `feat:`, `fix:`, `refactor:`, `docs:`, `style:`,
   `test:`, `chore:`.
 - One logical change per commit, files staged by name — never
   `git add .`.
-- Tests green before every commit.
 - A pre-commit hook checks syntax, style and lint. A rule nobody enforces is a
   preference.
 
@@ -249,6 +261,11 @@ looking, on purpose, before publishing this.
   that only render. One exception is enough to lose the property that made the
   rule worth having — that the list of places where state can change can be read
   to the end.
+
+And one that no code of mine follows yet:
+
+- **JavaScript tests.** The front end is linted, not tested. The rule in
+  `web.md` is written ahead of the code, on purpose.
 
 None of this is on a schedule, and I am not promising to fix it. It is written
 here because a principle nobody has ever paid for is only a preference, and

@@ -33,6 +33,10 @@ is a 3.7 project.
   its `xdg-open` branch.
 - On Debian, `tkinter` needs `python3-tk`; its absence looks like a bug in
   the code.
+- **A test enforces it**, not memory: the suite parses every module with
+  `ast.parse(..., feature_version=(3, 7))`, and checks a table of modules
+  and names added after 3.7. The table is never a proof; the proof is the
+  program running on the target.
 
 ## Batteries included
 
@@ -97,6 +101,9 @@ docstring names the library it stands in for.
 
 - **A constant lives where it is read**, at the top of that module, with
   the comment that says why it is that number and when to revisit it.
+- **No type hints, no `pathlib`, no `dataclasses`, no leading underscore**:
+  names and docstrings say what a thing is. A docstring is prose: one line
+  that says what it does, then why, if needed.
 - **A docstring says what the thing does now**, not what it used to do: the
   story of a change belongs in its commit message.
 - **Module header**, the same in every file:
@@ -226,15 +233,6 @@ tests/
 
 - **`unittest`**, not pytest. A database in memory; stand-ins such as a
   `MemoryLog` passed in, which composition makes possible.
-- **A failing test is never commented out**: either the code is fixed, or
-  the test, with the reason in the commit.
-- **One test per behaviour**, named after the expectation:
-  `test_truncated_file_raises`, not `test_read_2`.
-- **Negative cases count more than positive ones.** Software that fails by
-  saying "I don't know" does far less harm than software that fails by
-  producing a number.
-- **Test data is built by the suite**, with ground truth exact by
-  construction.
 
 ## Versions and the repository
 

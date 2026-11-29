@@ -284,6 +284,17 @@ The rules are in `sql.md`. Here only what belongs to PHP:
 - One CSS property per line, component files as the source, generated files never
   edited by hand.
 
+## Tests
+
+- **PHP**: PHPUnit, in `tests/Unit`, `tests/Integration` and
+  `tests/Security`.
+- **JavaScript**: ESLint on `public/js/`, and the logic tested with Node's
+  own `node:test` and `node:assert`: no test framework, no dependency
+  beyond the linter.
+- What can be tested without a browser lives apart from the `*View` and
+  `*Form` classes, which touch the DOM: a calculation or a validation
+  buried in a click handler can only be tested by clicking.
+
 ## File naming
 
 - File names: `snake_case`, lowercase. Plural for collections, singular for a
