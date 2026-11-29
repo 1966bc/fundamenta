@@ -295,6 +295,38 @@ The rules are in `sql.md`. Here only what belongs to PHP:
   `*Form` classes, which touch the DOM: a calculation or a validation
   buried in a click handler can only be tested by clicking.
 
+### Security
+
+The security rules above are enforced by one command, the in-house
+pen-test, kept in `tests/Security/`. It runs the quality gates first, then
+what an external pen-tester tries first, one tool at a time:
+
+1. Unit and integration tests, coding style, static analysis, linting.
+2. Taint analysis: input followed to SQL, HTML and file paths.
+3. **The authorisation matrix** (below).
+4. An anonymous sweep: every endpoint with every HTTP method. No server
+   error, no successful write.
+5. Hidden resources: configuration, logs, page handlers and library files
+   must answer 403 or 404.
+6. Directory discovery, known CVEs and misconfigurations, web server
+   checks, open ports, and an active scan.
+
+At the time of writing the tools are PHPUnit, PHPStan, Psalm, ESLint, ffuf,
+Nuclei, nikto, nmap and OWASP ZAP. Nothing above depends on the list.
+
+**The authorisation matrix** logs in as a fixed cast of actors and replays
+what a pen-tester would try: a user on data outside their perimeter, on
+endpoints of a higher role, an anonymous client on everything. Each case
+states who must be allowed and who must be denied. A denied write must also
+leave no row in the audit table, so an endpoint that answers 403 after
+having written something is caught too. The cast gets random passwords that
+are never printed or stored, and is disabled at the end of the run.
+
+**The perimeter is in the script.** It targets localhost unless told
+otherwise, refuses any other host without a written authorisation stated
+in the environment, and never runs against production. Scanning a server
+you were not authorised to scan is not a test, it is an attack.
+
 ## File naming
 
 - File names: `snake_case`, lowercase. Plural for collections, singular for a

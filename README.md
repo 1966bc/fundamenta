@@ -167,6 +167,9 @@ anything.
   producing a number.
 - **Test data is built by the suite**, with ground truth exact by
   construction.
+- **Test the test.** Disable the control it guards, run it, expect it to
+  fail; then put the control back. A test you have never seen fail is a
+  test you do not know works.
 - The tools belong to the stack: see `web.md` and `python.md`.
 
 ## Git
