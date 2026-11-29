@@ -61,12 +61,9 @@ docstring names the library it stands in for.
 
 ## Style
 
-- **PEP 8, 79 columns.** `lower_case_with_underscores` for functions and
-  variables, `CapWords` for classes, `UPPER_CASE` for module
-  constants. Imports in three blocks: standard library, third party, ours.
-  No `import *`. `is None`, never `== None`. Older code written to 100
-  columns is not reformatted for its sake: a line is rewrapped when it is
-  touched for a reason of its own.
+- **PEP 8, 79 columns.** Older code written to 100 columns is not
+  reformatted for its sake: a line is rewrapped when it is touched for a
+  reason of its own.
 - **`.format()`**, not f-strings and not `%`. And never any of them to build
   SQL.
 - **Object-oriented.** The logic lives in classes, one responsibility each.
@@ -176,8 +173,9 @@ tests/
 | abnormal result | control out of range | the database, as data |
 | operator decision | run excluded | the database, with reason and operator |
 
-- **The log is `Log`, written by hand**, beside the program: one event per
-  line, stable fields, rotated by size, never truncated by the program.
+- **The log is `Log`, written by hand**, beside the program, as the VT100
+  rule in the README wants it; rotated by size, never truncated by the
+  program.
 
 ## Tkinter
 

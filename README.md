@@ -156,6 +156,45 @@ page where every line is anchored to something true is worth more than six pages
 of general principles — including these, the day they stop being anchored to
 anything.
 
+## The VT100 rule
+
+Everything needed to install, update, inspect and repair the application must be
+doable from a character terminal, over a slow link, with no graphics stack. This
+is not nostalgia: on a real server there is no desktop, and the day you
+actually need to get in you are on `ssh` from somewhere inconvenient, with
+somebody waiting.
+
+- Schema and migrations are text files, loaded from the command line and read
+  without a client.
+- Configuration is a text file, not a screen to fill in.
+- Logs are lines: one event per line, stable fields, `grep`-able. A log you can
+  only read inside a dashboard is a log you will not read at three in the morning.
+- Every maintenance operation has a script that runs without interaction and says
+  on standard output what it did.
+- Documentation is read with `less`: Markdown, 80 columns, no diagram that only
+  exists inside a browser. If an explanation only stands up with a picture, it is
+  usually the structure underneath that is too complicated.
+- No mandatory tool with a graphical interface. If the only way to do something
+  is to click it, that thing is not repeatable, not automatable and not
+  verifiable.
+
+I put this here although it applies from day one: projects are born by writing
+the database structure on a blank sheet of paper — trust me, you need nothing
+else. Then the trials are run strictly from the command line: you write the
+statements into a text file and load it from there. You need no program like
+DBeaver or other monsters of the kind, and in the meantime you learn a great deal.
+
+The real reason, though, is another one: the terminal hides nothing from you. A
+graphical client shows you the result it decided to show you; the terminal shows
+you what happened.
+
+Not that graphical tools are evil, and they are not forbidden: they are the
+piano's sustain pedal, the one that — as they say — covers up your mistakes. Use
+it, knowing that is exactly what it is doing. An interface resting on top of text
+files is fine, but keep in mind that it may be hiding something from you — and
+that something is exactly what you want to see. One that becomes **mandatory**
+takes away composition, and with composition goes verification.
+
 ## Tests
 
 - **Green before every commit.** A failing test is never commented out:
