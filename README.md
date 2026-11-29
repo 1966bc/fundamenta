@@ -26,6 +26,10 @@ does. One class, one responsibility. One model, one entity. One endpoint, one re
 
 Every principle below I chased by instinct and mostly learned by getting it wrong.
 
+The Zen of Python (PEP 20, `import this`) has been an inspiration and a guide
+well beyond Python: more than one principle below is one of its lines, taken at
+its word.
+
 ## Principles
 
 - **KISS** (Keep It Simple, Stupid) — Always the simplest solution that works.
@@ -180,8 +184,12 @@ Bump **before** deploying, once per deploy, and tag the release.
 
 ## When to break a rule
 
-The rules are right in the normal case, not in every case. A departure is
-allowed on three conditions:
+> Special cases aren't special enough to break the rules.
+> Although practicality beats purity.
+>
+> — PEP 20, The Zen of Python
+
+A departure is allowed on three conditions:
 
 1. You know which rule you are breaking.
 2. The reason is written at that exact line, not in a commit message.
