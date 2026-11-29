@@ -220,7 +220,6 @@ tests/
   `get_update`, from values keyed by column name; a missing or unknown
   column is refused, naming the table. No window writes a statement by
   hand.
-- **The status flag is `enable`** (0/1).
 - **Migrations run at startup**, before anything else.
 
 ## Tests

@@ -237,7 +237,7 @@ about above.
 Three of them are contradicted by my own older code. I know because I went
 looking, on purpose, before publishing this.
 
-- **Permissions as ranks.** Older code of mine compares numbers — *role ≤ 3*,
+- **Permissions as ranks.** Older code of mine compares numbers — *role <= 3*,
   *role < currentRole*. It holds up until reality produces somebody who may do A
   but not B while their "superior" may do B but not A, and from then on every
   exception is another condition bolted on. Only the newest of my codebases asks

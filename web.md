@@ -80,6 +80,9 @@ class Entity
     insert(data)  update(id, data) delete(id)
 ```
 
+`delete()` disables the row through its status flag: nothing is removed
+(see `sql.md`, "Nothing is deleted"). The same holds for `DELETE` in the API.
+
 A question about the data then has exactly one place where it can be answered,
 and a schema change has exactly one place to propagate from. It also makes the
 models the part of the system you can test without inventing half a world around
@@ -274,7 +277,6 @@ The rules are in `sql.md`. Here only what belongs to PHP:
 - Named placeholders (`:id`) in new code. Positional ones, if in a moment of
   weakness you used `?`, are migrated when you are already touching the query:
   no conversion-only commits, low value and real risk.
-- The status flag is called `status`.
 
 ### HTML and CSS
 

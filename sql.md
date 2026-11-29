@@ -37,7 +37,8 @@ These are service directories: not used by the application, used by us.
 - **Units in the column name**: `rt_min`, `pressure_bar`.
 - Column order: primary key, then foreign keys, then the entity's own columns,
   and last — always — a status flag, used for logical deletion. Its name
-  belongs to the stack.
+  belongs to the stack: `status` on the web, `enable` (0/1) in Python; below
+  it is written `flag`.
 
 ## What a column holds
 
@@ -51,8 +52,8 @@ These are service directories: not used by the application, used by us.
   Keys have nothing to do with this: primary and foreign keys are numeric, always.
 - **Dates** as ISO 8601, `YYYY-MM-DD HH:MM:SS`. No locale formats in the
   database.
-- Validation tables are a godsend: `units (unit_id, description, status)`,
-  `methods (method_id, description, status)`. One row for each thing that
+- Validation tables are a godsend: `units (unit_id, description, flag)`,
+  `methods (method_id, description, flag)`. One row for each thing that
   repeats, and the rest of the database names it.
 - **Foreign keys are enforced by the engine**, or the constraints are
   decorative.
@@ -60,8 +61,9 @@ These are service directories: not used by the application, used by us.
 ## Nothing is deleted
 
 Rows are disabled through their status flag, and every read filters on it: a
-query that forgets it returns a number that is quietly wrong. A result is
-corrected by a new revision, never by `UPDATE`.
+query that forgets it returns a number that is quietly wrong. A recorded
+result (a measurement, a verdict) is corrected by a new revision, never by
+`UPDATE`.
 
 ## Bound parameters, always, no shortcuts
 
