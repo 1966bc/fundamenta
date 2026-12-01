@@ -304,6 +304,11 @@ looking, on purpose, before publishing this.
   rule worth having — that the list of places where state can change can be read
   to the end.
 
+- **Pages drawn in the browser.** Two of my older web applications still
+  build most of their screens in JavaScript, from a `GET` to their own API.
+  The rule in `web.md` is that the server draws the page; they get there one
+  page at a time, when somebody works on them, not in a rewrite.
+
 And one that no code of mine follows yet:
 
 - **JavaScript tests.** The front end is linted, not tested. The rule in

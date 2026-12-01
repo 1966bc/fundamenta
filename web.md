@@ -67,6 +67,38 @@ where state can change**. That list can be read, counted and reviewed one entry
 at a time. With mutations scattered across views, the list does not exist, and
 nobody can claim to have examined all of it.
 
+### The server draws the page, JavaScript improves it
+
+A page is drawn on the server and reaches the browser as finished HTML: it
+can be read with JavaScript switched off. One page is one file to read, top
+to bottom: the gates, the call to the model, the markup. JavaScript adds what
+a form cannot do on its own: send a write to the API, show a field depending
+on a choice, add rows on the fly, draw a chart, compute while typing.
+
+Why: every value is escaped in one place, at the moment it is printed, with
+no second renderer in the browser to keep in step with the first. State lives
+in the URL (search, filter, sort, the row just saved), so a link can be kept
+and Back works. The read-only endpoints the page used to call disappear: one
+door fewer. And there is less JavaScript, which is the part that is linted
+but not tested. The model is the GOV.UK Service Manual's *progressive
+enhancement*: a page that needs a script shows nothing when the script does
+not arrive.
+
+The limit, written where it lives: **reading works without JavaScript,
+writing does not.** A form declares where it goes (`data-api="PUT
+units/42"`) and one shared script sends it as JSON, the CSRF token in a
+header, then follows the redirect. Writes that work without scripts would
+need a second write path for every endpoint; for staff on current browsers
+it is not worth it. A public form that must work on anything is the case
+that reopens the question.
+
+A screen that is an application in itself (a chart, a calculator) is the
+exception: the server draws the form, JavaScript computes. The project's
+CONVENTIONS names it; nobody discovers it.
+
+Adoption is one page at a time: a new page is born this way, an existing one
+is converted when somebody works on it. No rewrite campaign.
+
 ### Model — SQL lives in one place
 
 One model per entity, the connection injected through the constructor, returning
@@ -105,6 +137,9 @@ DELETE /api/entities/{id}
 Response: `{ "success": true, "data": … }` or
 `{ "success": false, "error": "message" }`. Status codes mean what they mean:
 200, 201, 400, 401, 403, 404, 405, 409. Self-evident, no?
+
+The two `GET`s exist only when a script needs the data: what a page shows,
+the page reads from the model itself.
 
 ### Who you are, before what you can do
 
@@ -166,9 +201,9 @@ auth gate works by coincidence until the day it does not.
 
 ### Markup in the page, behaviour and style outside
 
-A page carries the HTML skeleton and nothing else: mount points, no function
-definitions, no inline styles. Behaviour lives in the JavaScript directory, style
-in the CSS directory.
+A page carries its HTML and nothing else: no `<script>` or `<style>` blocks,
+no `on…=` handlers, no inline styles. Behaviour lives in the JavaScript
+directory, style in the CSS directory.
 
 This is not housekeeping. Code embedded in a page sits **outside every gate the
 project has**: the linter does not see it, the style pipeline does not see it, CI
@@ -210,8 +245,9 @@ years, when nobody remembers how it was set up.
 
 ## Programming paradigm
 
-Object-oriented on both sides — classes with clear responsibilities on the
-server, classes with `async/await` on the client.
+Object-oriented on the server, classes with clear responsibilities. On the
+client, as little code as the page needs: one shared script for forms, and a
+page script only for what a form cannot do.
 
 ## Coding standards
 
@@ -229,7 +265,6 @@ server, classes with `async/await` on the client.
 - DOM built with `createElement()` and `textContent` — never `innerHTML` with
   data that came from outside.
 - Semicolons: always.
-- Two classes per entity: `*View` for the list, `*Form` for add/edit.
 
 ### SQL
 
@@ -252,8 +287,8 @@ The rules are in `sql.md`. Here only what belongs to PHP:
 - **JavaScript**: ESLint on `public/js/`, and the logic tested with Node's
   own `node:test` and `node:assert`: no test framework, no dependency
   beyond the linter.
-- What can be tested without a browser lives apart from the `*View` and
-  `*Form` classes, which touch the DOM: a calculation or a validation
+- What can be tested without a browser lives apart from the code that
+  touches the DOM: a calculation or a validation
   buried in a click handler can only be tested by clicking.
 
 ### Security
